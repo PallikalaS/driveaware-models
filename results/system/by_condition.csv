@@ -1,0 +1,8 @@
+group,value,count,recall
+condition,day-clear,7,0.5714285714285714
+condition,day-none,13,0.46153846153846156
+condition,day-sun,7,0.42857142857142855
+condition,night-none,14,0.42857142857142855
+condition,night-sun,13,0.07692307692307693
+mount,A,26,0.38461538461538464
+mount,B,28,0.35714285714285715
