@@ -94,7 +94,27 @@ multi-region, the only region where Gemini 3.5 Flash can be tuned.
 recall from 0.2 to 0.8, macro-F1 from 0.49 to 0.69, and cut false alarms from 11 to 7.
 
 ### Full-system tests
-_Results of the 8 scripted sessions with the held-out drivers (`eval/match_events.py`) are added in `results/system/`._
+Eight scripted sessions (S01 to S08) with the two held-out drivers, four lighting and eyewear
+conditions and two phone mounts, the app running on a real phone. Logs matched to the event
+scripts with `eval/match_events.py`. Full write-up: [`results/system/summary.md`](results/system/summary.md);
+test cases: [`results/system/test_cases.md`](results/system/test_cases.md).
+
+| Metric | Result |
+|---|---|
+| Drowsiness events caught (yawn, nod, PERCLOS, eye closure) | **15 / 24** (yawns **6 / 6**) |
+| Gaze-away caught | **5 / 6** |
+| Mirror checks correctly ignored | **8 / 8** |
+| Median detection delay | **2.3 s** |
+| Median frame rate | 18.8 fps |
+| False alarms in normal driving, rules only (S05 to S08) | **0** |
+| Activity events caught (Model A on, S01 to S04) | 1 / 11 |
+
+The cloud verifier was not reachable during these sessions, so every alert used the on-device
+message (Model B is evaluated on its own test set above). Most misses are long eye closures at
+night with sunglasses and Model A activity confusions on new drivers; see
+`results/system/failure_sources.png` and `by_condition.csv`.
+
+![Misses by failure stage](results/system/failure_sources.png)
 
 ## Pipeline end to end
 
